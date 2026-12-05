@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DASH DIAMOND - OWNER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0e14;color:#fff;font-family:monospace;padding:10px}
+.header{text-align:center;border:3px solid #00D2FF;padding:15px;background:linear-gradient(45deg,#0b0e14,#0a2a3a);border-radius:12px}
+.header h1{color:#00D2FF}
+.card{border:2px solid #00D2FF;background:#131a2b;padding:15px;margin:12px 0;border-radius:12px}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a2a4a}
+.btn{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-sky{background:#00D2FF;color:#000}
+.btn-dash{background:#008DE4;color:#fff}
+input{width:100%;padding:12px;background:#0b0e14;border:2px solid #00D2FF;color:#fff;border-radius:8px;margin:6px 0}
+#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0b0e14;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lockBox{background:#131a2b;border:3px solid #00D2FF;border-radius:12px;padding:20px;width:100%;max-width:400px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="lockScreen"><div class="lockBox">
+<h2 style="color:#00D2FF">👑 OWNER ONLY</h2>
+<p style="margin:10px 0">Enter Owner Code to open<br>Global Control</p>
+<input type="password" id="ownerInput" placeholder="Owner Code">
+<button class="btn btn-sky" onclick="checkOwner()">🔓 UNLOCK OWNER PAGE</button>
+<p id="ownerMsg" style="color:#ffcc00"></p>
+<button class="btn" style="background:#333;color:#fff" onclick="window.location.href='index.html'">⬅️ BACK TO USER PAGE</button>
+</div></div>
+
+<div id="ownerContent" class="hidden">
+<div class="header"><h1>💎 DASH DIAMOND<br>GLOBAL CONTROL</h1></div>
+<div class="card">
+<h2>🌍 GLOBAL MACHINE STATUS</h2>
+<div class="stat"><span>Lock:</span><span style="color:red">LOCKED 3 YEARS</span></div>
+<div class="stat"><span>Mining Pool:</span><span>10,000,000 DASH</span></div>
+<div class="stat"><span>Mathosia Pool:</span><span>10,000,000 DASH</span></div>
+<div class="stat"><span>Cycle:</span><span>CYCLE 1</span></div>
+<div class="stat"><span>Machine:</span><span style="color:#00ff00">MACHINE MANAGES ✅</span></div>
+</div>
+<div class="card">
+<h2>👥 USERS</h2>
+<div class="stat"><span>Total Registered:</span><span id="totalUsers">0</span></div>
+<div class="stat"><span>Last User:</span><span id="lastUser">-</span></div>
+<button class="btn btn-sky" onclick="alert('Users List - Connect to Database to see all')">📋 VIEW ALL USERS</button>
+</div>
+<div class="card">
+<h2>⚙️ OWNER CONTROLS</h2>
+<button class="btn btn-dash" onclick="alert('Mining Started by Owner ⛏️')">▶️ START MINING CYCLE</button>
+<button class="btn btn-dash" onclick="alert('Withdrawals Locked 3 Years 🔒')">🔒 LOCK WITHDRAWALS</button>
+<button class="btn" style="background:#333;color:#fff" onclick="window.location.href='index.html'">⬅️ BACK TO USER PAGE</button>
+</div>
+</div>
+
+<script>
+const OWNER_CODE = "DASH2026";
+function checkOwner(){
+  let input = document.getElementById('ownerInput').value.trim();
+  if(input === OWNER_CODE){
+    document.getElementById('lockScreen').style.display='none';
+    document.getElementById('ownerContent').classList.remove('hidden');
+    let u = localStorage.getItem('dash_user');
+    if(u){ document.getElementById('totalUsers').innerText='1'; document.getElementById('lastUser').innerText=JSON.parse(u).name; }
+  } else {
+    document.getElementById('ownerMsg').innerText='Wrong Owner Code. Try again.';
+  }
+}
+document.getElementById('ownerInput').addEventListener('keypress', function(e){ if(e.key==='Enter'){ checkOwner(); } });
+</script>
+</body>
+</html>
