@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DASH DIAMOND</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0e14;color:#fff;font-family:monospace;padding:10px}
+.header{text-align:center;border:3px solid #00D2FF;padding:15px;background:linear-gradient(45deg,#0b0e14,#0a2a3a);border-radius:12px}
+.header h1{color:#00D2FF}
+.card{border:2px solid #00D2FF;background:#131a2b;padding:15px;margin:12px 0;border-radius:12px}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a2a4a}
+.btn{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-sky{background:#00D2FF;color:#000}
+.btn-dash{background:#008DE4;color:#fff}
+.btn-cyan{background:#00D2FF;color:#000}
+input{width:100%;padding:12px;background:#0b0e14;border:2px solid #00D2FF;color:#fff;border-radius:8px;margin:6px 0}
+#loginPopup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999;align-items:center;justify-content:center;padding:20px}
+.loginBox{background:#131a2b;border:3px solid #00D2FF;border-radius:12px;padding:20px;width:100%;max-width:400px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="header"><h1>💎 DASH DIAMOND<br>GLOBAL CONTROL</h1></div>
+
+<div id="registerBox" class="card">
+<h2>📝 REGISTER - ONE TIME ONLY</h2>
+<input type="text" id="regName" placeholder="Your Name">
+<input type="text" id="regPhone" placeholder="Phone Number">
+<input type="password" id="regCode" placeholder="Create Secure Code">
+<input type="text" id="regWallet" placeholder="Trust Wallet Address (0x...)">
+<button class="btn btn-sky" onclick="doRegister()">✅ REGISTER</button>
+<button class="btn btn-dash" onclick="showLogin()">Already Registered? LOGIN</button>
+<p id="regMsg" style="color:#ffcc00;text-align:center;margin-top:8px"></p>
+</div>
+
+<div id="miningBox" class="hidden">
+<div class="card">
+<h2>🌍 GLOBAL MACHINE STATUS</h2>
+<div class="stat"><span>Lock:</span><span style="color:red">LOCKED 3 YEARS</span></div>
+<div class="stat"><span>Mining Pool:</span><span>10,000,000 DASH</span></div>
+<div class="stat"><span>Mathosia Pool:</span><span>10,000,000 DASH</span></div>
+<div class="stat"><span>Cycle:</span><span>CYCLE 1</span></div>
+<div class="stat"><span>Machine:</span><span style="color:#00ff00">MACHINE MANAGES ✅</span></div>
+<div class="stat"><span>User:</span><span id="showName"></span></div>
+<div class="stat"><span>Wallet:</span><span id="showWallet" style="font-size:11px;word-break:break-all"></span></div>
+</div>
+<div class="card">
+<button class="btn btn-sky" onclick="alert('Mining 0.5 DASH LOCKED 3Y Sir ⛏️🔒💙')">⛏️ MINE DIAMOND</button>
+<input type="password" id="code" placeholder="Secure Code">
+<button class="btn btn-cyan" onclick="alert('Fingerprint + Code = Donations Sir 🌍❤️💙')">👆 WITHDRAW FOR DONATIONS</button>
+<button class="btn" style="background:#333;color:#fff" onclick="doLogout()">LOGOUT</button>
+</div>
+</div>
+
+<div id="loginPopup"><div class="loginBox">
+<h2 style="color:#00D2FF">🔐 WELCOME BACK</h2>
+<p style="margin:10px 0">You have registered before.<br>Login to start mining.</p>
+<input type="text" id="loginPhone" placeholder="Phone Number">
+<input type="password" id="loginCode" placeholder="Secure Code">
+<button class="btn btn-sky" onclick="doLogin()">🔓 LOGIN & START MINING</button>
+<p id="loginMsg" style="color:#ffcc00"></p>
+<button class="btn" style="background:#333;color:#fff" onclick="clearTest()">New Phone? Clear & Register Again</button>
+</div></div>
+
+<script>
+window.onload = function(){
+  let user = localStorage.getItem('dash_user');
+  if(user){
+    document.getElementById('registerBox').classList.add('hidden');
+    document.getElementById('loginPopup').style.display = 'flex';
+    try{ document.getElementById('loginPhone').value = JSON.parse(user).phone; }catch(e){}
+  }
+};
+function doRegister(){
+  let name=document.getElementById('regName').value.trim();
+  let phone=document.getElementById('regPhone').value.trim();
+  let code=document.getElementById('regCode').value.trim();
+  let wallet=document.getElementById('regWallet').value.trim();
+  if(!name||!phone||!code||!wallet){document.getElementById('regMsg').innerText='Fill all boxes Sir';return;}
+  if(localStorage.getItem('dash_user')){document.getElementById('regMsg').innerText='You have registered before. Tap LOGIN.';showLogin();return;}
+  let user={name:name,phone:phone,code:code,wallet:wallet};
+  localStorage.setItem('dash_user',JSON.stringify(user));
+  openMining(user);
+}
+function showLogin(){
+  let user=localStorage.getItem('dash_user');
+  if(user){document.getElementById('loginPopup').style.display='flex';try{document.getElementById('loginPhone').value=JSON.parse(user).phone;}catch(e){}}
+  else{document.getElementById('regMsg').innerText='You have not registered yet. Register first.';}
+}
+function doLogin(){
+  let phone=document.getElementById('loginPhone').value.trim();
+  let code=document.getElementById('loginCode').value.trim();
+  let saved=JSON.parse(localStorage.getItem('dash_user')||'{}');
+  if(phone===saved.phone && code===saved.code){openMining(saved);}
+  else{document.getElementById('loginMsg').innerText='Wrong Phone or Code. Try again.';}
+}
+function openMining(user){
+  document.getElementById('loginPopup').style.display='none';
+  document.getElementById('registerBox').classList.add('hidden');
+  document.getElementById('miningBox').classList.remove('hidden');
+  document.getElementById('showName').innerText=user.name;
+  document.getElementById('showWallet').innerText=user.wallet;
+}
+function doLogout(){document.getElementById('miningBox').classList.add('hidden');document.getElementById('loginPopup').style.display='flex';}
+function clearTest(){localStorage.removeItem('dash_user');location.reload();}
+</script>
+</body>
+</html>
