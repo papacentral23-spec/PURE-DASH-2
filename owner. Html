@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - OWNER</title>
+<style>
+body{margin:0;font-family:Arial;background:#0b0e14;color:white;padding:15px}
+.card{background:#131a2b;padding:15px;border-radius:12px;margin:12px 0;border:2px solid #00D2FF}
+input{width:100%;padding:12px;background:#0b0e14;border:2px solid #00D2FF;color:white;border-radius:8px;margin:6px 0;box-sizing:border-box}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
+.sky{background:#00D2FF}.user{border-bottom:1px solid #333;padding:8px 0}
+#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0b0e14;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;z-index:999}
+.hidden{display:none!important}
+</style></head><body>
+<div id="lockScreen"><div class="card" style="width:100%;max-width:400px;text-align:center">
+<h2 style="color:#00D2FF">👑 OWNER ONLY</h2>
+<input type="password" id="ownerInput" placeholder="Owner Code">
+<button class="btn sky" onclick="checkOwner()">🔓 UNLOCK OWNER PAGE</button>
+<p id="ownerMsg" style="color:#FFD700"></p>
+</div></div>
+
+<div id="ownerContent" class="hidden">
+<h1 style="text-align:center;color:#00D2FF">💎 DASH<br>GLOBAL CONTROL</h1>
+
+<div class="card"><h2>🌍 GLOBAL MACHINE</h2>
+<p>Lock: <b style="color:#FF5252">LOCKED 3 YEARS - Till Dec 2029</b></p>
+<p>Mining Pool: 10,000,000 DASH</p>
+<p>Mathosia Pool: 10,000,000 DASH</p>
+<p>Machine: MACHINE MANAGES ✅</p>
+</div>
+
+<div class="card" style="border-color:#FFD700"><h2 style="color:#FFD700">⛏️ MINING RULE -
