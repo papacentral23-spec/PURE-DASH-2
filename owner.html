@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - OWNER</title>
+<style>
+body{margin:0;font-family:Arial;background:#0b0e14;color:white;padding:15px}
+.card{background:#131a2b;padding:15px;border-radius:12px;margin:12px 0;border:2px solid #00D2FF}
+input{width:100%;padding:12px;background:#0b0e14;border:2px solid #00D2FF;color:white;border-radius:8px;margin:6px 0;box-sizing:border-box}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
+.sky{background:#00D2FF}.user{border-bottom:1px solid #333;padding:8px 0}
+.del{background:#FF5252;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;margin-top:5px;font-weight:bold}
+#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0b0e14;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;z-index:999}
+.hidden{display:none!important}
+</style></head><body>
+<div id="lockScreen"><div class="card" style="width:100%;max-width:400px;text-align:center">
+<h2 style="color:#00D2FF">👑 OWNER ONLY</h2>
+<input type="password" id="ownerInput" placeholder="Owner Code">
+<button class="btn sky" onclick="checkOwner()">🔓 UNLOCK OWNER PAGE</button>
+<p id="ownerMsg" style="color:#FFD700"></p>
+</div></div>
+
+<div id="ownerContent" class="hidden">
+<h1 style="text-align:center;color:#00D2FF">💎 DASH<br>OWNER CONTROL</h1>
+
+<div class="card" style="border-color:#FFD700"><h2 style="color:#FFD700">👑 OWNER WALLET - NO PASSWORD NEEDED</h2>
+<p>Owner does <b>NOT</b> need to mine ⛏️</p>
+<p>Owner does <b>NOT</b> need wallet password 🔓</p>
+<p>Owner Wallet: <b style="font-size:22px;color:#00D2FF">10,000,000 DASH</b></p>
+<p>Status: <b style="color:#FF5252">LOCKED Till Dec 2029 - 3 Years</b></p>
+</div>
+
+<div class="card"><h2>🌍 GLOBAL MACHINE</h2>
+<p>Mining Pool: 10,000,000 DASH</p>
+<p>Mathosia Pool: 10,000,000 DASH</p>
+<p>User Rule: 1 Diamond / 2 Hours | 24 Hours = 12 Diamonds | Background Mining ✅</p>
+<p>P2P: <b style="color:#FF5252">LOCKED 3 YEARS</b></p>
+</div>
+
+<div class="card"><h2>👥 USERS - LIVE</h2>
+<p>Total Users: <b id="totalUsers">Loading...</b></p>
+<p>Total Mined by Users: <b id="totalMined">Loading...</b> 💎</p>
+<div id="usersList">Loading users...</div>
+<button class="btn sky" onclick="loadUsers()">🔄 REFRESH USERS</button>
+</div>
+
+<div class="card"><h2>⚙️ OWNER CONTROLS</h2>
+<button class="btn" style="background:#00FF88" onclick="alert('Mining OPEN for users - 1 Diamond / 2 Hours, 24H Background')">▶️ MINING OPEN FOR USERS</button>
+<button class="btn" style="background:#FF5252;color:white" onclick="alert('P2P LOCKED 3 Years - Owner wallet also locked till Dec 2029')">🔒 P2P LOCKED 3 YEARS</button>
+<button class="btn" style="background:#333;color:white" onclick="window.location.href='index.html'">⬅️ BACK TO USER PAGE</button>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBh15TdgFyeNx3WidgH8s8OpSHMe_FwPKQ",authDomain:"pure-dash.firebaseapp.com",projectId:"pure-dash",storageBucket:"pure-dash.firebasestorage.app",messagingSenderId:"13246928314",appId:"1:13246928314:web:83aa74d169ed7264c5f983"};
+const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+window.checkOwner=()=>{let v=document.getElementById('ownerInput').value.trim(); if(v==="DASH2026"){document.getElementById('lockScreen').style.display='none';document.getElementById('ownerContent').classList.remove('hidden');loadUsers();}else{document.getElementById('ownerMsg').innerText='Wrong Owner Code';}};
+window.loadUsers=async()=>{try{let snap=await getDocs(collection(db,"users"));document.getElementById('totalUsers').innerText=snap.size;let total=0,html='';snap.forEach(d=>{let u=d.data();let b=u.balance||0;total+=b;html+=`<div class="user">👤 <b>${u.name||'No Name'}</b><br>📞 ${u.phone||'No Phone'}<br>💎 Mined: ${b} Diamonds<br><button class="del" onclick="deleteUser('${d.id}','${u.name||'this user'}')">🗑️ DELETE</button></div>`});document.getElementById('totalMined').innerText=total;document.getElementById('usersList').innerHTML=html||'No users yet';}catch(e){document.getElementById('usersList').innerText='Error: '+e.message;}};
+window.deleteUser=async(id,name)=>{if(!confirm('Delete '+name+'? This cannot be undone!'))return; await deleteDoc(doc(db,"users",id)); alert(name+' deleted ✅'); loadUsers();};
+</script></body></html>
