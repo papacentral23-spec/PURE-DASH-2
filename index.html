@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - User</title>
+<style>
+*{box-sizing:border-box} body{background:#0a0e14;color:#fff;font-family:Arial;margin:0;padding:15px;text-align:center}
+.logo{font-size:32px;font-weight:900;color:#87CEEB} .logo small{font-size:16px;color:#fff}
+.card{background:#131a26;padding:18px;border-radius:18px;margin-top:15px;border:1px solid #87CEEB55;text-align:left}
+.label{color:#8a99ad;font-size:12px;letter-spacing:1px}
+.big{font-size:48px;font-weight:900;color:#87CEEB;text-align:center} .big small{font-size:20px}
+input,select{width:100%;padding:14px;border-radius:10px;border:none;background:#0a0e14;color:#fff;margin:8px 0;font-size:16px}
+button{width:100%;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:17px;margin-top:10px;cursor:pointer}
+.sky{background:#87CEEB;color:#000} .grey{background:#2a3547;color:#fff} .orange{background:#ff9d00;color:#000} .green{background:#00d26a;color:#fff} .locked{background:#444;color:#aaa}
+.hidden{display:none} .live{color:#00ff88;font-size:13px}
+.wr{display:flex;justify-content:space-between;background:#0a0e14;padding:12px;border-radius:10px;margin-top:10px}
+.mineBox{text-align:center;background:#0a0e14;padding:14px;border-radius:12px;margin-top:12px;border:1px dashed #87CEEB}
+.walletBox{background:#0a0e14;padding:14px;border-radius:12px;margin-top:12px;border:1px solid #00d26a55;text-align:center}
+.addr{background:#131a26;padding:10px;border-radius:8px;font-size:13px;word-break:break-all;margin:8px 0;border:1px dashed #555}
+.half{display:flex;gap:10px} .half button{flex:1}
+.lockBox{background:#2a1a1a;border:1px solid #ff5555;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
+.convBox{background:#0a0e14;border:1px solid #87CEEB55;padding:12px;border-radius:10px;margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="logo">💎 DASH<br><small>Register / Login to earn DASH</small></div>
+<div id="authBox" class="card">
+<div style="display:flex;justify-content:space-between"><div class="label">👤 REGISTER / LOGIN</div><div class="live">● Live</div></div>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number e.g 0531234567" type="tel">
+<input id="password" placeholder="Password" type="password">
+<button class="sky" id="regBtn" type="button">🚀 REGISTER / LOGIN</button>
+<div id="msg" style="color:#ffcc00;margin-top:10px;text-align:center;font-size:14px"></div>
+</div>
+<div id="dashBox" class="card hidden">
+<div style="display:flex;justify-content:space-between"><div class="label">👋 WELCOME</div><div class="live">● Live</div></div>
+<h2 style="margin:5px 0">Welcome, <span id="userName" style="color:#87CEEB"></span></h2>
+<div class="wr"><span>📞 Phone</span><b id="userPhone"></b></div>
+<div class="walletBox">
+<div class="label" style="text-align:center">👛 MY WALLET</div>
+<div class="big"><span id="userBal">0</span> <small>DASH</small></div>
+<!-- GLOBAL CONVERSION -->
+<div class="convBox">
+<div class="label" style="text-align:center">🌍 GLOBAL CONVERSION - 1 DASH = 1 USD</div>
+<div style="font-size:22px;font-weight:900;color:#00ff88;margin:8px 0"><span id="convAmount">0</span> <span id="convCur">USD</span></div>
+<select id="currencySelect">
+<option value="USD">🇺🇸 USD - US Dollar</option>
+<option value="GHS">🇬🇭 GHS - Ghana Cedi</option>
+<option value="EUR">🇪🇺 EUR - Euro</option>
+<option value="GBP">🇬🇧 GBP - British Pound</option>
+<option value="NGN">🇳🇬 NGN - Nigerian Naira</option>
+<option value="KES">🇰🇪 KES - Kenyan Shilling</option>
+<option value="ZAR">🇿🇦 ZAR - South African Rand</option>
+<option value="INR">🇮🇳 INR - Indian Rupee</option>
+<option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+<option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+</select>
+<div style="font-size:12px;color:#8a99ad;margin-top:6px" id="allRates"></div>
+</div>
+<div style="font-size:12px;color:#8a99ad;margin-top:10px">WALLET ADDRESS</div>
+<div class="addr" id="walletAddr">DASH-</div>
+<button class="grey" id="copyBtn" type="button" style="padding:10px;font-size:14px">📋 COPY WALLET ADDRESS</button>
+<div class="half">
+<button class="green" id="sendBtn" type="button">🔄 SEND</button>
+<button class="locked" id="withdrawBtn" type="button">🔒 WITHDRAW LOCKED</button>
+</div>
+<div class="lockBox" id="lockInfo">🔒 Withdrawal LOCKED<br>Opens after 3 years.</div>
+<div id="walletMsg" style="color:#ffcc00;font-size:13px;margin-top:8px"></div>
+</div>
+<div class="mineBox">
+<div class="label">⛏️ MINING - 2 HOURS = 1 DASH - RUNS IN BACKGROUND</div>
+<div style="font-size:22px;font-weight:900;color:#ff9d00;margin:8px 0" id="mineStatus">Not Mining</div>
+<div style="font-size:28px;font-weight:900" id="countdown">02:00:00</div>
+<div style="color:#8a99ad;font-size:13px">You can close page. Come back after 2 hours to collect.</div>
+<button class="orange" id="mineBtn" type="button">⛏️ START MINING</button>
+</div>
+<button class="grey" id="logoutBtn" type="button">🚪 LOGOUT</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyBh15TdgFyeNx3WidgH0s86pSHMe_FwPKQ", authDomain: "pure-dash.firebaseapp.com", projectId: "pure-dash", storageBucket: "pure-dash.firebasestorage.app", messagingSenderId: "13246928314", appId: "1:13246928314:web:39ffbeff7a6495abc5f983" };
+let db = null; try{ const app = initializeApp(firebaseConfig); db = getFirestore(app); }catch(e){}
+let currentPhone = null; let currentBal = 0; let mineTimer = null; let userCreatedAt = null;
+const MINE_TIME = 2*60*60*1000;
+// GLOBAL RATES - 1 DASH = 1 USD
+const RATES = { USD:1, GHS:20, EUR:0.92, GBP:0.79, NGN:1500, KES:130, ZAR:18.5, INR:83, CAD:1.36, AUD:1.52 };
+const SYMBOLS = { USD:"$", GHS:"GH₵", EUR:"€", GBP:"£", NGN:"₦", KES:"KSh", ZAR:"R", INR:"₹", CAD:"C$", AUD:"A$" };
+function updateConversion(){
+  let cur = document.getElementById('currencySelect').value;
+  let val = currentBal * RATES[cur];
+  document.getElementById('convAmount').innerText = val.toLocaleString(undefined,{maximumFractionDigits:2});
+  document.getElementById('convCur').innerText = cur;
+  document.getElementById('allRates').innerText = "1 DASH = $1 • GH₵20 • €0.92 • £0.79 • ₦1500 • KSh130 • R18.5";
+}
+document.getElementById('currencySelect').addEventListener('change', updateConversion);
+function getUnlockDate(){ let start = userCreatedAt ? new Date(userCreatedAt) : new Date("2026-12-07"); let unlock = new Date(start); unlock.setFullYear(unlock.getFullYear() + 3); return unlock; }
+function updateLockUI(){ let unlock = getUnlockDate(); let now = new Date(); let diff = unlock - now; let lockBox = document.getElementById('lockInfo'); let wBtn = document.getElementById('withdrawBtn'); if(diff <= 0){ wBtn.innerText = "💸 WITHDRAW"; wBtn.className = "sky"; lockBox.innerHTML = "✅ Withdrawal OPEN!"; } else { let days = Math.floor(diff/(1000*60*60*24)); let years = Math.floor(days/365); let months = Math.floor((days%365)/30); wBtn.innerText = "🔒 WITHDRAW LOCKED"; wBtn.className = "locked"; lockBox.innerHTML = "🔒 Withdrawal LOCKED<br>Opens on <b style='color:#fff'>" + unlock.toDateString() + "</b><br>Remaining: <b style='color:#ff9d00'>" + years + " years, " + months + " months (" + days + " days)</b><br>Keep mining, balance is safe."; } }
+async function registerOrLogin(){ let name = document.getElementById('name').value.trim(); let phone = document.getElementById('phone').value.trim(); let password = document.getElementById('password').value.trim(); let msg = document.getElementById('msg'); let btn = document.getElementById('regBtn'); if(!phone || !password){ msg.innerText = "❌ Enter phone + password"; return; } if(!name) name = "User " + phone; msg.innerText = "⏳ Checking..."; btn.innerText = "⏳ PLEASE WAIT..."; btn.disabled = true; try{ let ref = doc(db, "users", phone); let snap = await getDoc(ref); if(snap.exists()){ let d = snap.data(); if(d.password !== password){ msg.innerText = "❌ Wrong password"; btn.innerText="🚀 REGISTER / LOGIN"; btn.disabled=false; return; } showDash(d); } else { let data = { name: name, phone: phone, password: password, balance: 0, createdAt: new Date().toISOString() }; await setDoc(ref, data); showDash(data); } localStorage.setItem('DASH_PHONE', phone); }catch(e){ msg.innerText = "❌ " + e.message; } btn.innerText="🚀 REGISTER / LOGIN"; btn.disabled=false; }
+document.getElementById('regBtn').addEventListener('click', registerOrLogin);
+function showDash(d){ currentPhone = d.phone; currentBal = d.balance||0; userCreatedAt = d.createdAt || "2026-12-07"; document.getElementById('authBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); document.getElementById('userName').innerText = d.name; document.getElementById('userPhone').innerText = d.phone; document.getElementById('walletAddr').innerText = "DASH-" + d.phone; updateBal(currentBal); updateLockUI(); updateConversion(); if(db){ onSnapshot(doc(db, "users", d.phone), (snap)=>{ if(snap.exists()){ currentBal = snap.data().balance||0; updateBal(currentBal); updateConversion(); } }); } checkBackgroundMining(); }
+function updateBal(b){ document.getElementById('userBal').innerText = b; }
+function formatTime(ms){ let s=Math.floor(ms/1000); let h=Math.floor(s/3600); let m=Math.floor((s%3600)/60); let sec=s%60; return String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0'); }
+async function checkBackgroundMining(){ let start = localStorage.getItem('DASH_MINE_START_'+currentPhone); if(!start) return; let elapsed = Date.now() - Number(start); if(elapsed >= MINE_TIME){ let cycles = Math.floor(elapsed / MINE_TIME); currentBal += cycles; updateBal(currentBal); updateConversion(); try{ if(db) await updateDoc(doc(db,"users",currentPhone), {balance: currentBal}); }catch(e){} let newStart = Number(start) + cycles*MINE_TIME; localStorage.setItem('DASH_MINE_START_'+currentPhone, String(newStart)); document.getElementById('mineStatus').innerText = "✅ +"+cycles+" DASH from background!"; } startMiningUI(); }
+function startMiningUI(){ if(mineTimer) clearInterval(mineTimer); document.getElementById('mineStatus').innerText = "⛏️ Mining in background..."; document.getElementById('mineBtn').innerText = "⏸️ STOP MINING"; document.getElementById('mineBtn').className = "grey"; mineTimer = setInterval(async ()=>{ let start = Number(localStorage.getItem('DASH_MINE_START_'+currentPhone)); let left = MINE_TIME - (Date.now() - start); if(left <= 0){ currentBal += 1; updateBal(currentBal); updateConversion(); try{ if(db) await updateDoc(doc(db,"users",currentPhone), {balance: currentBal}); }catch(e){} localStorage.setItem('DASH_MINE_START_'+currentPhone, String(Date.now())); document.getElementById('mineStatus').innerText = "✅ +1 DASH! Mining next..."; left = MINE_TIME; } document.getElementById('countdown').innerText = formatTime(Math.max(0,left)); }, 1000); }
+document.getElementById('mineBtn').addEventListener('click', ()=>{ if(!currentPhone) return; let start = localStorage.getItem('DASH_MINE_START_'+currentPhone); if(!start){ localStorage.setItem('DASH_MINE_START_'+currentPhone, String(Date.now())); startMiningUI(); } else { localStorage.removeItem('DASH_MINE_START_'+currentPhone); if(mineTimer) clearInterval(mineTimer); document.getElementById('mineStatus').innerText = "Paused"; document.getElementById('countdown').innerText = "02:00:00"; document.getElementById('mineBtn').innerText = "⛏️ START MINING"; document.getElementById('mineBtn').className = "orange"; } });
+document.getElementById('logoutBtn').addEventListener('click', ()=>{ if(mineTimer) clearInterval(mineTimer); localStorage.removeItem('DASH_PHONE'); location.reload(); });
+document.getElementById('copyBtn').addEventListener('click', ()=>{ let a = document.getElementById('walletAddr').innerText; navigator.clipboard.writeText(a).then(()=>{ document.getElementById('walletMsg').innerText = "✅ Copied: " + a; }); });
+document.getElementById('withdrawBtn').addEventListener('click', ()=>{ let unlock = getUnlockDate(); let now = new Date(); if(now < unlock){ document.getElementById('walletMsg').innerText = "🔒 WITHDRAW LOCKED! Opens on " + unlock.toDateString() + ". You cannot withdraw now. Keep mining."; document.getElementById('walletMsg').style.color = "#ff5555"; } else { document.getElementById('walletMsg').innerText = "💸 Withdraw OPEN: You have " + currentBal + " DASH."; document.getElementById('walletMsg').style.color = "#00ff88"; } });
+document.getElementById('sendBtn').addEventListener('click', ()=>{ let to = prompt("Enter receiver phone number:"); if(!to) return; let amt = prompt("How many DASH to send?"); if(!amt) return; document.getElementById('walletMsg').innerText = "🔄 Send " + amt + " DASH to " + to + " - Coming soon, ask Owner to approve."; });
+let saved = localStorage.getItem('DASH_PHONE');
+if(saved && db){ getDoc(doc(db, "users", saved)).then(snap=>{ if(snap.exists()) showDash(snap.data()); }); }
+</script>
+</body>
+</html>
