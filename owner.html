@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - Owner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial;background:#0b0e14;color:#fff;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;color:#00D2FF}
+.logo span{color:#FFD700}
+.pill{background:#131a2b;border:1px solid #222;padding:6px 12px;border-radius:20px;font-size:12px;color:#FFD700}
+.card{background:#131a2b;border:1px solid #1e2a44;border-radius:18px;padding:16px;margin:12px 0}
+.label{font-size:11px;letter-spacing:1px;color:#8b96ad}
+.big{font-size:42px;font-weight:900;color:#FFD700}
+.sub{font-size:12px;color:#8b96ad}
+.row{display:flex;gap:10px}
+.col{flex:1;background:#0b0e14;border:1px solid #1e2a44;border-radius:12px;padding:12px}
+.col b{font-size:16px}
+.blue{color:#00D2FF}.gold{color:#FFD700}.green{color:#00FF88}.red{color:#FF5252}
+input{width:100%;padding:13px;background:#0b0e14;border:1px solid #2a3a5c;color:#fff;border-radius:12px;margin:8px 0;font-size:15px;outline:none}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-blue{background:#00D2FF;color:#000}
+.btn-gold{background:#FFD700;color:#000}
+.btn-dark{background:#222c42;color:#fff}
+.btn-red{background:#FF5252;color:#fff}
+.btn-green{background:#00FF88;color:#000}
+.rate-box{display:flex;justify-content:space-between;background:#0b0e14;border:1px solid #1e2a44;border-radius:12px;padding:12px;font-size:13px;margin-top:8px}
+.lock{display:flex;justify-content:space-between;background:#2a0f0f;border:1px solid #FF5252;border-radius:12px;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">💎 DASH <span>• Owner</span></div>
+  <div class="pill">👑 Owner Only</div>
+</div>
+
+<!-- OWNER WALLET -->
+<div class="card" style="border:2px solid #FFD700">
+  <div style="display:flex;justify-content:space-between">
+    <span class="label">👑 OWNER WALLET</span><span style="font-size:11px;color:#00FF88">● Live</span>
+  </div>
+  <div class="big"><span id="ownerBal">0</span> <span style="font-size:18px">DASH</span></div>
+  <div class="sub">≈ <span id="ownerUSD">0 USD</span> • <span id="ownerGHS">0 GHS</span></div>
+
+  <div class="row" style="margin-top:12px">
+    <div class="col"><div class="label">TOTAL MINED BY USERS</div><b class="blue" id="totalMined">0 DASH</b></div>
+    <div class="col"><div class="label">TOTAL USERS</div><b id="totalUsers">0</b></div>
+  </div>
+
+  <div class="rate-box"><span>Wallet ID</span><b>OWNER-DASH-001</b></div>
+  <div class="rate-box"><span>Owner Share</span><b class="gold" id="ownerShare">0%</b></div>
+
+  <div class="label" style="margin-top:12px">ADD DASH TO OWNER WALLET</div>
+  <input type="number" id="ownerAddAmount" value="1000" placeholder="Amount">
+  <button class="btn btn-green" onclick="addToOwner()">+ Add To Owner Wallet</button>
+  <button class="btn btn-gold" onclick="refreshOwner()">Refresh Wallet</button>
+  <button class="btn btn-red" onclick="ownerTrade()">Trade — Locked</button>
+  <p id="ownerMsg" style="font-size:12px;color:#00FF88;text-align:center"></p>
+</div>
+
+<!-- MATHOSIA AI -->
+<div class="card" style="border:2px solid #00D2FF">
+  <div style="display:flex;justify-content:space-between">
+    <span class="label">🤖 MATHOSIA AI — CONTROLLING ALL</span><span style="font-size:11px;color:#00FF88">● AI ACTIVE</span>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="col"><div class="label">MATHOSIA POOL</div><b class="blue" id="mathosiaPool">10,000,000 DASH</b><div class="sub" id="mathosiaUSD">10,000,000 USD</div></div>
+    <div class="col"><div class="label">GLOBAL POOL</div><b class="gold" id="globalPool">10,000,000 DASH</b><div class="sub" id="globalPoolUSD">10,000,000 USD</div></div>
+  </div>
+  <div class="rate-box"><span>🤖 AI Status</span><b class="green">Controlling Mining + Rate + Users</b></div>
+  <div class="rate-box"><span>⛏️ Mined From Pool</span><b id="minedFromPool">0 DASH</b></div>
+  <div class="rate-box"><span>👥 Total Users</span><b id="aiUsers">0</b></div>
+  <div class="rate-box"><span>💰 AI Current Rate</span><b class="gold" id="aiRate">1 DASH = 1 USD = 20 GHS</b></div>
+  <div class="rate-box"><span>🧠 AI Decision</span><b id="aiDecision" style="color:#00D2FF">Pool Healthy — Mining Open</b></div>
+  <button class="btn btn-blue" onclick="aiControl()">🤖 Let AI Control All</button>
+  <button class="btn btn-dark" onclick="aiAutoRate()">🤖 AI Auto-Set Rate</button>
+  <p id="aiMsg" style="font-size:12px;color:#00FF88;text-align:center"></p>
+</div>
+
+<!-- 3-YEAR GENERATION -->
+<div class="card" style="border:2px solid #FFD700">
+  <div style="display:flex;justify-content:space-between">
+    <span class="label">⏳ 3-YEAR GENERATION CYCLE</span><span style="font-size:11px;color:#00FF88">● AI ACTIVE</span>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="col"><div class="label">TOTAL SUPPLY NOW</div><b class="gold" id="totalSupply">10,000,000 DASH</b></div>
+    <div class="col"><div class="label">NEXT GENERATION</div><b class="blue" id="nextGenAmount">+20,000,000 DASH</b></div>
+  </div>
+  <div class="rate-box"><span>📅 Generation #</span><b id="genNumber">#1 — Started 2026</b></div>
+  <div class="rate-box"><span>📅 Next Generation Date</span><b id="nextGenDate">Dec 2029</b></div>
+  <div class="rate-box"><span>⏰ Time To Next 20M</span><b class="gold" id="genCountdown">Calculating...</b></div>
+  <div class="rate-box"><span>👥 People Opportunity</span><b class="green" id="peopleOpportunity">More People Can Get DASH</b></div>
+  <div class="rate-box"><span>🤖 AI Action</span><b id="aiGenAction" style="color:#00D2FF">AI Waiting For 3 Years</b></div>
+  <button class="btn btn-gold" onclick="checkGeneration()">🤖 AI Check Generation Now</button>
+  <p id="genMsg" style="font-size:12px;color:#00FF88;text-align:center"></p>
+</div>
+
+<!-- GLOBAL EXCHANGE -->
+<div class="card">
+  <div style="display:flex;justify-content:space-between">
+    <span class="label">GLOBAL EXCHANGE CONTROL</span><span style="font-size:11px;color:#00FF88">● Live</span>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="col"><div class="label">1 DASH = USD</div><b class="gold" id="globalUSD">1 USD</b></div>
+    <div class="col"><div class="label">1 DASH = GHS</div><b class="blue" id="globalGHS">20 GHS</b></div>
+  </div>
+  <div class="label" style="margin-top:12px">SET 1 DASH = USD</div>
+  <input type="number" id="setUSD" value="1" step="0.01">
+  <div class="label">SET 1 DASH = GHS</div>
+  <input type="number" id="setGHS" value="20" step="0.01">
+  <button class="btn btn-gold" onclick="updateGlobal()">Update Global Rate For All Users</button>
+  <p id="globalMsg" style="font-size:12px;color:#00FF88;text-align:center"></p>
+</div>
+
+<!-- ALL USERS -->
+<div class="card">
+  <div class="label">ALL USERS</div>
+  <div id="userList" style="margin-top:10px"></div>
+  <button class="btn btn-blue" onclick="refreshOwner()">Refresh All</button>
+  <button class="btn btn-dark" onclick="goUser()">Back To User Page</button>
+</div>
+
+<div class="card">
+  <div class="lock" id="p2pLock"><span class="red">🔒 P2P Locked</span><b>Until Dec 2029</b></div>
+  <div id="countdown" style="font-size:12px;color:#8b96ad;margin-top:8px;text-align:center"></div>
+</div>
+
+<script>
+let GLOBAL = {USD:1, GHS:20, EUR:0.92, GBP:0.79, NGN:1520, KES:129, ZAR:18.5, BTC:0.000009};
+let ownerBal = parseInt(localStorage.getItem('DASH_OWNER_BALANCE') || '0');
+
+function getGenInfo(){
+  let now = new Date();
+  let genNum = Math.floor((now.getFullYear()-2026)/3)+1;
+  if(genNum < 1) genNum = 1;
+  let nextGenYear = 2026 + (genNum*3);
+  let totalSupply = 10000000 + ((genNum-1)*20000000);
+  let nextGenDate = new Date(nextGenYear + "-12-01T00:00:00");
+  return {genNum, nextGenYear, totalSupply, nextGenDate};
+}
+
+function loadGlobal(){
+  let s = localStorage.getItem('DASH_GLOBAL_RATE');
+  if(s) GLOBAL = JSON.parse(s);
+  document.getElementById('globalUSD').innerText = GLOBAL.USD + " USD";
+  document.getElementById('globalGHS').innerText = GLOBAL.GHS + " GHS";
+  document.getElementById('setUSD').value = GLOBAL.USD;
+  document.getElementById('setGHS').value = GLOBAL.GHS;
+}
+
+function saveOwner(){
+  localStorage.setItem('DASH_OWNER_BALANCE', ownerBal);
+}
+
+function updateGlobal(){
+  let u = parseFloat(document.getElementById('setUSD').value) || 1;
+  let g = parseFloat(document.getElementById('setGHS').value) || 20;
+  GLOBAL = {USD:u, GHS:g, EUR:u*0.92, GBP:u*0.79, NGN:u*1520, KES:u*129, ZAR:u*18.5, BTC:u*0.000009};
+  localStorage.setItem('DASH_GLOBAL_RATE', JSON.stringify(GLOBAL));
+  loadGlobal();
+  document.getElementById('globalMsg').innerText = "Updated: 1 DASH = " + u + " USD = " + g + " GHS";
+  refreshOwner();
+}
+
+function addToOwner(){
+  let amt = parseInt(document.getElementById('ownerAddAmount').value) || 0;
+  if(amt <= 0){ document.getElementById('ownerMsg').innerText = "Enter amount"; return; }
+  ownerBal += amt;
+  saveOwner();
+  document.get
