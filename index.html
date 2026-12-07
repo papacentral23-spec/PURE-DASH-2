@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - Digital Money</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial;background:#0b0e14;color:#fff;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px}
+.logo{font-size:22px;font-weight:900;color:#00D2FF}.logo span{color:#FFD700}
+.pill{background:#131a2b;border:1px solid #222;padding:6px 12px;border-radius:20px;font-size:12px;color:#00FF88}
+.card{background:#131a2b;border:1px solid #1e2a44;border-radius:18px;padding:16px;margin:12px 0}
+.label{font-size:11px;letter-spacing:1px;color:#8b96ad}.big{font-size:42px;font-weight:900;color:#FFD700}.sub{font-size:12px;color:#8b96ad}
+.row{display:flex;gap:10px}.col{flex:1;background:#0b0e14;border:1px solid #1e2a44;border-radius:12px;padding:12px}
+.col b{font-size:16px}.blue{color:#00D2FF}.gold{color:#FFD700}.green{color:#00FF88}.red{color:#FF5252}
+input,select{width:100%;padding:13px;background:#0b0e14;border:1px solid #2a3a5c;color:#fff;border-radius:12px;margin:8px 0;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#00D2FF}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-blue{background:#00D2FF;color:#000}.btn-gold{background:#FFD700;color:#000}.btn-dark{background:#222c42;color:#fff}
+.result{background:#FFD700;border-radius:12px;padding:14px;text-align:center;margin-top:10px;color:#000}
+.result div:first-child{font-size:11px;font-weight:700}.result div:nth-child(2){font-size:30px;font-weight:900}
+.rate-box{display:flex;justify-content:space-between;background:#0b0e14;border:1px solid #1e2a44;border-radius:12px;padding:12px;font-size:13px;margin-top:10px}
+.progress{height:8px;background:#0b0e14;border-radius:10px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0%;background:#00D2FF}
+.lock{display:flex;justify-content:space-between;background:#2a0f0f;border:1px solid #FF5252;border-radius:12px;padding:12px;font-size:13px}
+</style></head><body>
+
+<div class="top"><div class="logo">💎 DASH <span>• Digital Money</span></div><div class="pill">● Mining Open</div></div>
+
+<!-- WALLET -->
+<div class="card">
+<div class="label">TOTAL BALANCE</div>
+<div class="big"><span id="walletBal">0</span> <span style="font-size:18px">DASH</span></div>
+<div class="sub">≈ <span id="walletUSD">0 USD</span> • <span id="walletGHS">0 GHS</span></div>
+<div class="progress"><div class="bar" id="mineBar"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#8b96ad"><span id="mineTimer">02:00:00 to next DASH</span><span>1 DASH / 2 hrs</span></div>
+<button class="btn btn-blue" onclick="claimDash()">Claim 1 DASH</button>
+<button class="btn btn-dark" onclick="syncConverter()">Refresh Balance</button>
+</div>
+
+<!-- GLOBAL RATE -->
+<div class="card">
+<div style="display:flex;justify-content:space-between"><span class="label">GLOBAL EXCHANGE RATE</span><span style="font-size:11px;color:#00FF88">● Live</span></div>
+<div class="row" style="margin-top:12px">
+<div class="col"><div class="label">1 DASH</div><b class="gold">1 USD</b></div>
+<div class="col"><div class="label">1 DASH</div><b class="blue">20 GHS</b></div>
+</div>
+<div class="rate-box"><span>1 USD = 20 GHS</span><span style="color:#8b96ad">Controlled by Global Exchange</span></div>
+</div>
+
+<!-- CONVERTOR -->
+<div class="card">
+<div class="label">CURRENCY CONVERTOR</div>
+<input type="number" id="dashInput" value="1" oninput="convertDash()">
+<select id="currencySelect" onchange="convertDash()">
+<option value="GHS">GHS — Ghana Cedi</option>
+<option value="USD">USD — US Dollar</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="NGN">NGN — Nigerian Naira</option>
+<option value="BTC">BTC — Bitcoin</option>
+</select>
+<div class="result"><div>CONVERTED VALUE</div><div id="convResult">20 GHS</div><div id="convRate" style="font-size:12px;font-weight:600">1 DASH = 20 GHS</div></div>
+<div class="rate-box"><span>GHS</span><b id="vGHS">20 GHS</b></div>
+<div class="rate-box"><span>USD</span><b id="vUSD">1 USD</b></div>
+<div class="rate-box"><span>EUR</span><b id="vEUR">0.92 EUR</b></div>
+<div class="rate-box"><span>BTC</span><b id="vBTC">0.000009 BTC</b></div>
+</div>
+
+<!-- P2P -->
+<div class="card"><div class="lock"><span class="red">🔒 P2P Locked</span><b>Until Dec 2029</b></div><div id="ownerCountdown" style="font-size:12px;color:#8b96ad;margin-top:8px;text-align:center"></div></div>
+
+<script>
+let bal=0, secs=7200;
+let dashRates={GHS:20,USD:1,EUR:0.92,GBP:0.79,NGN:1520,KES:129,ZAR:18.5,BTC:0.000009};
+function loadGlobal(){
+  let s=localStorage.getItem('DASH_GLOBAL_RATE');
+  if(s) dashRates=JSON.parse(s);
+}
+function convertDash(){
+  let d=parseFloat(document.getElementById('dashInput').value)||0;
+  let c=document.getElementById('currencySelect').value;
+  let r=dashRates[c];
+  document.getElementById('convResult').innerText=(d*r).toLocaleString()+" "+c;
+  document.getElementById('convRate').innerText="1 DASH = "+r+" "+c;
+  document.getElementById('vGHS').innerText=(d*dashRates.GHS).toLocaleString()+" GHS";
+  document.getElementById('vUSD').innerText=(d*dashRates.USD).toFixed(2)+" USD";
+  document.getElementById('vEUR').innerText=(d*dashRates.EUR).toFixed(2)+" EUR";
+  document.getElementById('vBTC').innerText=(d*dashRates.BTC).toFixed(8)+" BTC";
+}
+function syncConverter(){
+  document.getElementById('walletBal').innerText=bal;
+  document.getElementById('walletUSD').innerText=(bal*dashRates.USD).toFixed(2)+" USD";
+  document.getElementById('walletGHS').innerText=(bal*dashRates.GHS).toLocaleString()+" GHS";
+  document.getElementById('dashInput').value=bal||1;
+  convertDash();
+}
+function claimDash(){
+  if(secs>0){alert("Wait "+Math.floor(secs/60)+" min to claim");return;}
+  bal++; secs=7200; syncConverter(); alert(" +1 DASH Added ");
+}
+setInterval(()=>{
+  if(secs>0) secs--;
+  let h=String(Math.floor(secs/3600)).padStart(2,'0'),m=String(Math.floor(secs%3600/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');
+  document.getElementById('mineTimer').innerText=h+":"+m+":"+s+" to next DASH";
+  document.getElementById('mineBar').style.width=((7200-secs)/7200*100)+"%";
+},1000);
+function countdown(){
+  let diff=new Date("2029-12-01").getTime()-Date.now();
+  let d=Math.floor(diff/(1000*60*60*24));
+  document.getElementById('ownerCountdown').innerText=d+" days remaining";
+}
+loadGlobal(); syncConverter(); countdown();
+</script>
+</body></html>
