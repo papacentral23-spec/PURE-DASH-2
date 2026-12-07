@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH - Owner</title>
+<style>
+*{box-sizing:border-box} body{background:#0a0e14;color:#fff;font-family:Arial;margin:0;padding:15px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;line-height:1.1} .logo b{color:#87CEEB} .logo span{color:#87CEEB}
+.badge{background:#1c2533;padding:8px 16px;border-radius:20px;color:#87CEEB;font-size:13px;text-align:center}
+.card{background:#131a26;padding:16px;border-radius:18px;margin-top:15px;border:1px solid #87CEEB55}
+.label{color:#8a99ad;letter-spacing:1px;font-size:12px}
+.big{font-size:52px;font-weight:900;color:#87CEEB} .big small{font-size:20px}
+.sub{color:#8a99ad}
+.row{display:flex;gap:10px;margin-top:12px}
+.mini{flex:1;background:#0a0e14;padding:12px;border-radius:12px}
+.mini .v{color:#87CEEB;font-size:19px;font-weight:900} .mini .v2{font-size:19px;font-weight:900}
+.wr{display:flex;justify-content:space-between;background:#0a0e14;padding:12px;border-radius:10px;margin-top:10px}
+button{width:100%;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:16px;margin-top:10px}
+.green{background:#00d26a;color:#fff} .sky{background:#87CEEB;color:#000} .red{background:#ff5a5a;color:#fff} .blue{background:#00c8ff;color:#000} .grey{background:#2a3547;color:#fff}
+input{width:100%;padding:13px;border-radius:10px;border:none;background:#0a0e14;color:#fff;margin-top:8px}
+.live{color:#00ff88;font-size:13px}
+.aiCard{border:1px solid #87CEEB66}
+.user{background:#0a0e14;padding:12px;border-radius:12px;margin:10px 0;border-left:4px solid #87CEEB}
+.del{background:#ff3333;color:#fff;padding:8px 14px;width:auto;font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="logo">💎 <b>DASH</b> •<br><span>Owner</span></div><div class="badge">👑 Owner<br>Only</div></div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between"><div class="label">👑 OWNER WALLET</div><div class="live">● Live</div></div>
+<div class="big"><span id="ownerBal">0</span> <small>DASH</small></div>
+<div class="sub">≈ 0 USD • 0 GHS</div>
+<div class="row">
+<div class="mini"><div class="label">TOTAL MINED BY USERS</div><div class="v"><span id="mined">0</span> DASH</div></div>
+<div class="mini"><div class="label">TOTAL USERS</div><div class="v2" id="totalUsersTop">0</div></div>
+</div>
+<div class="wr"><span>Wallet ID</span><b>OWNER-DASH-001</b></div>
+<div class="wr"><span>Owner Share</span><b style="color:#87CEEB">100% Owner</b></div>
+<div class="label" style="margin-top:12px">ADD DASH TO OWNER WALLET</div>
+<input id="addAmt" value="1000">
+<button class="green" onclick="alert('Owner wallet add is local only')">+ Add To Owner Wallet</button>
+<button class="sky" onclick="loadUsers()">Refresh Wallet</button>
+<button class="red">Trade — Locked</button>
+<small id="status" style="color:#aaa">Connecting...</small>
+</div>
+
+<div class="card aiCard">
+<div style="display:flex;justify-content:space-between"><div class="label">🤖 MATHOSIA AI — CONTROLLING ALL</div><div class="live">● AI ACTIVE</div></div>
+<div class="row">
+<div class="mini"><div class="label">MATHOSIA POOL</div><div class="v">10,000,000 DASH<br><small style="color:#aaa">10,000,000 USD</small></div></div>
+<div class="mini"><div class="label">GLOBAL POOL</div><div style="color:#87CEEB;font-weight:900;font-size:19px">10,000,000 DASH<br><small style="color:#aaa">10,000,000 USD</small></div></div>
+</div>
+<div class="wr"><span>🤖 AI Status</span><b style="color:#00ff88">Controlling Mining + Rate + Users</b></div>
+<div class="wr"><span>⛏️ Mined From Pool</span><b><span id="mined2">0</span> DASH</b></div>
+<div class="wr"><span>👥 Total Users</span><b id="totalUsersAI">0</b></div>
+<div class="wr"><span>💰 AI Current Rate</span><b style="color:#87CEEB">1 DASH = 1 USD = 20 GHS</b></div>
+<div class="wr"><span>🧠 AI Decision</span><b style="color:#00ff88">Pool Healthy — Mining Open</b></div>
+<button class="blue">Let AI Control All</button>
+<button class="blue">AI Auto-Set Rate</button>
+<small style="color:#aaa">AI Checked All Pools — 0 mined, 10,000,000 left</small>
+</div>
+
+<div class="card aiCard">
+<div style="display:flex;justify-content:space-between"><div class="label">⏳ 3-YEAR GENERATION CYCLE</div><div class="live">▲ AI ACTIVE</div></div>
+<div class="row">
+<div class="mini"><div class="label">TOTAL SUPPLY NOW</div><div style="color:#87CEEB;font-weight:900;font-size:19px">10,000,000 DASH</div></div>
+<div class="mini"><div class="label">NEXT GENERATION</div><div style="color:#87CEEB;font-weight:900;font-size:19px">+20,000,000 DASH</div></div>
+</div>
+<div class="wr"><span>📅 Generation #</span><b>1 — Started 2026</b></div>
+<div class="wr"><span>📅 Next Generation Date</span><b>Dec 2029</b></div>
+<div class="wr"><span>⏰ Time To Next 20M</span><b style="color:#87CEEB">1,089 days to +20M</b></div>
+<div class="wr"><span>👥 People Opportunity</span><b style="color:#00ff88">Gen #1 — 10M DASH = More People</b></div>
+<div class="wr"><span>🤖 AI Action</span><b>AI Waiting — Will Generate +20M in Dec 2029</b></div>
+<button class="sky">AI Check Generation Now</button>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between"><div class="label">🌍 GLOBAL EXCHANGE CONTROL</div><div class="live">● Live</div></div>
+<div class="row"><div class="mini"><div class="label">1 DASH = USD</div><div class="v2">1 USD</div></div><div class="mini"><div class="label">1 DASH = GHS</div><div style="color:#87CEEB;font-weight:900;font-size:19px">20 GHS</div></div></div>
+<div class="label" style="margin-top:10px">SET 1 DASH = USD</div><input value="1">
+<div class="label">SET 1 DASH = GHS</div><input value="20">
+<button class="sky">Update Global Rate For All Users</button>
+</div>
+
+<div class="card">
+<div class="label">ALL USERS</div>
+<input id="search" placeholder="🔍 Search name or phone..." oninput="filterUsers()">
+<div id="list"><p style="color:#aaa;text-align:center">Loading users...</p></div>
+<button class="blue" onclick="loadUsers()">Refresh All</button>
+<button class="grey" onclick="location.href='index.html'">Back To User Page</button>
+</div>
+
+<div class="card" style="text-align:center"><b style="color:#ff5a5a">🔒 P2P Locked</b> &nbsp; Until Dec 2029<br><small style="color:#aaa">1089 days to Dec 2029 — P2P + 20M Generation</small></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBh15TdgFyeNx3WidgH0s86pSHMe_FwPKQ",
+  authDomain: "pure-dash.firebaseapp.com",
+  projectId: "pure-dash",
+  storageBucket: "pure-dash.firebasestorage.app",
+  messagingSenderId: "13246928314",
+  appId: "1:13246928314:web:39ffbeff7a6495abc5f983"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+let allUsers = [];
+async function loadUsers(){
+  try{
+    const snap = await getDocs(collection(db,"users"));
+    allUsers=[]; snap.forEach(d=>{let x=d.data(); x.id=d.id; allUsers.push(x);});
+    showUsers(allUsers);
+    document.getElementById('status').innerText="✅ Connected - Live";
+  }catch(e){ document.getElementById('status').innerText="❌ "+e.message; }
+}
+function showUsers(list){
+  document.getElementById('totalUsersTop').innerText=list.length;
+  document.getElementById('totalUsersAI').innerText=list.length;
+  let total=0; list.forEach(u=> total+=Number(u.balance||0));
+  document.getElementById('mined').innerText=total;
+  document.getElementById('mined2').innerText=total;
+  document.getElementById('ownerBal').innerText=total;
+  let html="";
+  list.forEach(u=>{
+    let name=u.name||"No Name"; let phone=u.phone||u.id; let bal=u.balance||0; let pass=u.password||"";
+    html+=`<div class="user"><b>👤 ${name}</b><br>📞 ${phone}<br>💰 ${bal} DASH<br><small>Pass: ${pass} | ID: ${u.id}</small><br><button class="del" onclick="deleteUser('${u.id}','${name}')">🗑️ DELETE USER</button></div>`;
+  });
+  if(!list.length) html="<p style='color:#aaa;text-align:center'>No users yet</p>";
+  document.getElementById('list').innerHTML=html;
+}
+window.deleteUser=async function(id,name){ if(!confirm("Delete "+name+" ?")) return; await deleteDoc(doc(db,"users",id)); alert("✅ "+name+" deleted"); }
+window.loadUsers=loadUsers;
+window.filterUsers=function(){ let q=document.getElementById('search').value.toLowerCase(); showUsers(allUsers.filter(u=> JSON.stringify(u).toLowerCase().includes(q))); }
+onSnapshot(collection(db,"users"), snap=>{ allUsers=[]; snap.forEach(d=>{let x=d.data(); x.id=d.id; allUsers.push(x);}); showUsers(allUsers); document.getElementById('status').innerText="✅ LIVE - Auto updating"; });
+loadUsers();
+</script>
+</body>
+</html>
